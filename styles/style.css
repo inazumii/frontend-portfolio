@@ -1,0 +1,797 @@
+/* ===== ФОН И БАЗА ===== */
+
+body {
+  background-image: url(../images/bg.jpg);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+body.weather-clear  { background-image: url(../images/bg-clear.jpg); }
+body.weather-rain   { background-image: url(../images/bg-rain.jpg); }
+body.weather-snow   { background-image: url(../images/bg-snow.jpg); }
+body.weather-clouds { background-image: url(../images/bg.jpg); }
+
+main {
+  background-color: transparent;
+  margin: 20px auto;
+  padding: 20px;
+  max-width: 900px;
+}
+
+/* ===== ШАПКА ===== */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 40px;
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(6px);
+}
+
+.header__logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f2937;
+  text-decoration: none;
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header__geo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.header__back {
+  display: none;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #e5e7eb;
+  color: #1f2937;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.header__back:hover { background: #d1d5db; }
+.header__back:active { transform: scale(0.97); }
+.header__back.is-visible { display: inline-block; }
+
+/* ===== ПЕРЕКЛЮЧАТЕЛЬ °C / °F ===== */
+
+.unit-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #374151;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.unit-toggle:hover { background: #f3f4f6; }
+
+.unit-toggle__c,
+.unit-toggle__f {
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.unit-toggle__c.is-active,
+.unit-toggle__f.is-active {
+  background: #2563eb;
+  color: #fff;
+}
+
+/* ===== ПОИСК ===== */
+
+.header__search {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.header__search-field { position: relative; }
+
+.header__suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 20;
+  display: none;
+}
+
+.header__suggestions.is-open { display: block; }
+.header__suggestion { padding: 8px 12px; cursor: pointer; }
+.header__suggestion:hover { background-color: #f3f4f6; }
+
+.header__search-input {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 16px;
+  border: 1px solid #d1d5db;
+  width: 220px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.header__search-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+}
+
+.header__search-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background-color: #2563eb;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.header__search-button:hover { background-color: #1d4ed8; }
+.header__search-button:active { transform: scale(0.97); }
+
+/* ===== ГЛАВНОЕ МЕНЮ ===== */
+
+.menu-screen {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background-image: none;
+  position: relative;
+}
+
+.menu-screen::before { display: none; }
+
+.menu-screen__card {
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+  padding: 36px 32px 32px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+  animation: fadeIn 0.5s ease;
+}
+
+.menu-screen__title {
+  font-size: 40px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 8px;
+}
+
+.menu-screen__subtitle {
+  font-size: 15px;
+  color: #4b5563;
+  margin-bottom: 22px;
+}
+
+.menu-screen__search {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.menu-screen__search .header__search-field {
+  position: relative;
+  flex: 1;
+  max-width: 260px;
+}
+
+.menu-screen__search .header__search-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.menu-screen__search .header__search-button { flex-shrink: 0; }
+
+.geo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 auto 20px;
+  padding: 8px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.75);
+  color: #1f2937;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+}
+
+.geo-btn:hover { background: #f3f4f6; border-color: #94a3b8; }
+.geo-btn:active { transform: scale(0.97); }
+
+/* ===== СПИСОК ГОРОДОВ ===== */
+
+.city-list-wrapper { margin-bottom: 22px; text-align: left; }
+
+.city-list__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 8px;
+}
+
+.city-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 190px;
+  overflow-y: auto;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.city-list__item {
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 15px;
+  color: #1f2937;
+  border-bottom: 1px solid #f3f4f6;
+  transition: background-color 0.15s ease;
+}
+
+.city-list__item:last-child { border-bottom: none; }
+.city-list__item:hover { background-color: #e5e7eb; }
+.city-list__item:active { background-color: #d1d5db; }
+
+.city-list__empty {
+  padding: 10px 14px;
+  color: #9ca3af;
+  font-size: 14px;
+  cursor: default;
+}
+
+.city-list__recent-title {
+  padding: 8px 14px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b7280;
+  cursor: default;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.city-list__divider {
+  height: 6px;
+  background: #f3f4f6;
+  border-bottom: 1px solid #e5e7eb;
+  cursor: default;
+}
+
+/* ===== КНОПКИ МЕНЮ ===== */
+
+.menu-screen__nav { display: flex; flex-direction: column; gap: 12px; }
+
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #e5e7eb;
+  color: #1f2937;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.menu-btn:hover {
+  background: #d1d5db;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+.menu-btn:active { transform: translateY(0) scale(0.98); }
+
+.menu-btn--primary { background: #2563eb; color: #fff; }
+.menu-btn--primary:hover { background: #1d4ed8; }
+
+/* ===== ЭКРАН ПОГОДЫ ===== */
+
+.weather-screen.is-hidden { display: none !important; }
+
+.weather-screen.is-loading .current,
+.weather-screen.is-loading .weather-map,
+.weather-screen.is-loading .forecast {
+  display: none;
+}
+
+#weather-screen {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.25);
+}
+
+/* ===== ТЕКУЩАЯ ПОГОДА ===== */
+
+.current {
+  text-align: center;
+  padding: 30px 20px 20px;
+  color: #111827;
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.current__city { font-size: 32px; font-weight: 700; color: #111827; }
+.current__temp { font-size: 64px; font-weight: 700; margin-top: 10px; color: #111827; }
+.current__desc { font-size: 20px; margin-top: 10px; color: #1f2937; }
+.current__feels { font-size: 16px; color: #374151; margin-top: 8px; }
+
+.current__icon {
+  display: block;
+  margin: 0 auto 12px;
+  width: 96px;
+  height: 96px;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* ===== ДУГА СОЛНЦА ===== */
+
+.sun-arc {
+  position: relative;
+  max-width: 360px;
+  margin: 8px auto 12px;
+}
+
+.sun-arc__svg {
+  display: block;
+  width: 100%;
+  height: 84px;
+  overflow: visible;
+}
+
+.sun-arc__path { stroke-linecap: round; }
+
+.sun-arc__sun {
+  filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.85));
+  transition: cx 0.4s ease, cy 0.4s ease;
+}
+
+.sun-arc__labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -8px;
+  padding: 0 8px;
+  font-size: 13px;
+  color: #1f2937;
+}
+
+.sun-arc__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.sun-arc__item--right { align-items: flex-end; }
+
+.sun-arc__time { font-weight: 700; font-size: 14px; }
+.sun-arc__caption { font-size: 12px; color: #4b5563; }
+
+/* ===== ДЕТАЛИ ===== */
+
+.current__details {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.current__detail { font-size: 14px; color: #374151; }
+
+/* ===== КАРТА ===== */
+
+.weather-map {
+  padding: 0 20px 30px;
+}
+
+.weather-map__title {
+  text-align: center;
+  font-size: 26px;
+  color: #111827;
+  margin: 0 0 12px;
+}
+
+.weather-map__actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.weather-map__locate,
+.weather-map__expand {
+  padding: 6px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.75);
+  color: #1f2937;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.weather-map__locate:hover,
+.weather-map__expand:hover {
+  background: #f3f4f6;
+  border-color: #94a3b8;
+}
+
+.weather-map__canvas {
+  width: 100%;
+  height: 260px;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  z-index: 1;
+}
+
+/* ===== СЛОИ КАРТЫ ===== */
+
+.map-layers {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.map-layer {
+  padding: 6px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  color: #374151;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.map-layer:hover {
+  background: #f3f4f6;
+  border-color: #94a3b8;
+}
+
+.map-layer.is-active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+
+/* ===== ПЛАШКИ ТЕМПЕРАТУРЫ И ВЕТРА НА КАРТЕ ===== */
+
+.map-badge {
+  display: inline-block;
+  padding: 3px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+.map-badge--temp {
+  background: rgba(254, 240, 138, 0.95);
+  color: #7c2d12;
+}
+
+.map-badge--wind {
+  background: rgba(191, 219, 254, 0.95);
+  color: #1e3a8a;
+}
+
+/* ===== ПРОГНОЗ ===== */
+
+.forecast { padding: 0 20px 30px; }
+
+.forecast__title {
+  font-size: 26px;
+  margin-bottom: 16px;
+  color: #111827;
+}
+
+.forecast__list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.forecast__item {
+  display: flex;
+  animation: fadeInUp 0.5s ease backwards;
+}
+
+.forecast__item:nth-child(1) { animation-delay: 0.05s; }
+.forecast__item:nth-child(2) { animation-delay: 0.1s; }
+.forecast__item:nth-child(3) { animation-delay: 0.15s; }
+.forecast__item:nth-child(4) { animation-delay: 0.2s; }
+.forecast__item:nth-child(5) { animation-delay: 0.25s; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.forecast-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.88);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.forecast-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.forecast-card__day { font-size: 18px; font-weight: 700; color: #111827; }
+.forecast-card__date { font-size: 13px; color: #6b7280; margin-top: 2px; }
+.forecast-card__year { font-size: 12px; color: #9ca3af; margin-top: 1px; }
+
+.forecast-card__icon {
+  display: block;
+  margin: 8px auto;
+  width: 48px;
+  height: 48px;
+}
+
+.forecast-card__temp { font-size: 20px; margin: 8px 0; color: #111827; }
+.forecast-card__desc { font-size: 14px; color: #374151; min-height: 2.5em; }
+.forecast-card__rain { font-size: 13px; color: #2563eb; margin-top: 4px; }
+
+/* ===== ПОДВАЛ ===== */
+
+.footer {
+  text-align: center;
+  padding: 20px;
+  background-color: transparent;
+  color: #f8fafc;
+  font-size: 14px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* ===== ЗАГРУЗКА ===== */
+
+.loader {
+  text-align: center;
+  font-size: 18px;
+  color: #374151;
+  padding: 40px 0;
+  display: none;
+}
+
+.loader.is-visible { display: block; }
+
+/* ===== МОДАЛКА «О ПРИЛОЖЕНИИ» ===== */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal[hidden] { display: none; }
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 32px 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  animation: fadeIn 0.25s ease;
+}
+
+.modal__close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.modal__close:hover { background: #e5e7eb; }
+
+.modal__title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 14px;
+}
+
+.modal__text {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #374151;
+  margin-bottom: 14px;
+}
+
+.modal__text a { color: #2563eb; text-decoration: underline; }
+
+.modal__list {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  color: #374151;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ===== МОДАЛКА БОЛЬШОЙ КАРТЫ ===== */
+
+.map-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.map-modal[hidden] { display: none; }
+
+.map-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+.map-modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1100px;
+  height: 85vh;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  animation: fadeIn 0.2s ease;
+}
+
+.map-modal__close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 500;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #111827;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.map-modal__close:hover { background: #f3f4f6; }
+
+.map-modal__canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== АДАПТИВ ===== */
+
+@media (max-width: 768px) {
+  .forecast__list { grid-template-columns: repeat(2, 1fr); }
+  .header { flex-direction: column; gap: 10px; }
+  .header__search-input { width: 100%; }
+  .menu-screen__search { flex-direction: column; align-items: stretch; }
+  .menu-screen__search .header__search-field { max-width: none; }
+  #weather-screen { padding: 16px; }
+  .current__city { font-size: 26px; }
+  .current__temp { font-size: 52px; }
+  .weather-map__canvas { height: 220px; }
+  .map-modal { padding: 8px; }
+  .map-modal__dialog { height: 90vh; }
+}
+
+@media (max-width: 480px) {
+  .forecast__list { grid-template-columns: 1fr; }
+}
